@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Snake — Player vs AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #050508;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .score-board {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            background: rgba(0,0,0,0.7);
+            padding: 3px 12px;
+            border-radius: 10px;
+        }
+
+        .score-board .score-label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .score-board .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.green { background: #00ff00; box-shadow: 0 0 4px #00ff00; }
+        .dot.blue  { background: #00ccff; box-shadow: 0 0 4px #00ccff; }
+        .dot.red   { background: #ff3333; box-shadow: 0 0 4px #ff3333; }
+
+        canvas {
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 2px;
+            background-color: #0a0a0f;
+            box-shadow: 0 0 30px rgba(0,0,0,0.6);
+        }
+
+        #restartBtn {
+            padding: 8px 24px;
+            font-size: 14px;
+            background: #00ff00;
+            border: none;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        #restartBtn:hover {
+            background: #33ff33;
+            box-shadow: 0 0 20px rgba(0,255,0,0.4);
+        }
+
+        .hint {
+            margin-top: 4px;
+            font-size: 10px;
+            color: #444;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="score-board">
+        <span class="score-label">
+            <span class="dot green"></span> <span id="score">0</span>
+        </span>
+        <span class="score-label">
+            <span class="dot red"></span> <span id="aiScore">0</span>
+        </span>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="gameOver" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; flex-direction:column; z-index:10;">
+        <h2 style="color:#ff3333; font-size:48px; margin:0 0 10px; text-shadow: 0 0 20px rgba(255,50,50,0.5);">GAME OVER</h2>
+        <p style="color:#aaa; font-size:24px;">Score: <span id="finalScore">0</span></p>
+        <button id="restartBtn" style="margin-top:20px;">PLAY AGAIN</button>
+    </div>
+
+    <script src="/game.js"></script>
+</body>
+</html>
