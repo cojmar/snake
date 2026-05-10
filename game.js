@@ -8,8 +8,8 @@ const GAME_SPEED = 120;  // ms per tick
 
 /* ── Responsive Canvas ── */
 function resizeCanvas() {
-    const availableWidth = window.innerWidth - 16;  // padding
-    const availableHeight = window.innerHeight - 140;  // space for UI
+    const availableWidth = window.innerWidth - 8;  // minimal padding
+    const availableHeight = window.innerHeight - 40;  // space for UI
     
     // Calculate board dimensions based on fixed cell size
     BOARD_COLS = Math.floor(availableWidth / CELL_SIZE);
